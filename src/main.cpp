@@ -2,6 +2,7 @@
 #include "Player/player.hpp"
 #include "Player/camera.hpp"
 #include "World/world.hpp"
+#include "UI/ui.hpp"
 #include <vector>
 #define WIDTH 1600
 #define HEIGHT 900
@@ -9,6 +10,7 @@
 Player player({ 300.0f, 500, 10.0f });
 PlayerCamera camera(player.getPosition());
 World world;
+UI ui;
 
 int main(void) {
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
@@ -54,20 +56,8 @@ int main(void) {
 		player.draw();
 
 		EndMode3D();
-		DrawLine(
-			GetScreenWidth() * 0.49f,
-			GetScreenHeight() * 0.50f,
-			GetScreenWidth() * 0.51f,
-			GetScreenHeight() * 0.50f,
-			RAYWHITE
-		);
-		DrawLine(
-			GetScreenWidth() * 0.50f,
-			GetScreenHeight() * 0.485f,
-			GetScreenWidth() * 0.50f,
-			GetScreenHeight() * 0.515f,
-			RAYWHITE
-		);
+		ui.drawAim();
+
 		EndDrawing();
 	}
 	CloseWindow();

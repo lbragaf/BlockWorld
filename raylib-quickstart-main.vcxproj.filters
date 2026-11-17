@@ -19,6 +19,9 @@
     <Filter Include="Source Files\Player">
       <UniqueIdentifier>{31e42cf8-fb63-4262-a46b-0afd44ac504c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\UI">
+      <UniqueIdentifier>{117fa144-5dc9-4e0b-934b-31a7d08d0b7d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\resource_dir.h">
@@ -42,6 +45,9 @@
     </ClInclude>
     <ClInclude Include="src\Player\player.hpp">
       <Filter>Source Files\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="src\UI\ui.hpp">
+      <Filter>Source Files\UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -77,6 +83,9 @@
     </ClCompile>
     <ClCompile Include="src\Player\player.cpp">
       <Filter>Source Files\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="src\UI\ui.cpp">
+      <Filter>Source Files\UI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

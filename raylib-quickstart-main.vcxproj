@@ -306,6 +306,7 @@
     <ClInclude Include="src\Player\player.hpp" />
     <ClInclude Include="src\raygui.h" />
     <ClInclude Include="src\types.h" />
+    <ClInclude Include="src\UI\ui.hpp" />
     <ClInclude Include="src\World\block.hpp" />
     <ClInclude Include="src\World\chunk.hpp" />
     <ClInclude Include="src\World\world.hpp" />
@@ -328,6 +329,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Player\camera.cpp" />
     <ClCompile Include="src\Player\player.cpp" />
+    <ClCompile Include="src\UI\ui.cpp" />
     <ClCompile Include="src\World\block.cpp" />
     <ClCompile Include="src\World\chunk.cpp" />
     <ClCompile Include="src\World\world.cpp" />

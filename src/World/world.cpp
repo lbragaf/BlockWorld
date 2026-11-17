@@ -104,7 +104,6 @@ void World::drawTest(Player* player) {
 				case AIR:
 					DrawBoundingBox(second.blocks[i].box, Fade(WHITE, 0.1f));
 					break;
-
 				}
 			}
 		}
