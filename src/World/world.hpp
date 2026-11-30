@@ -10,8 +10,9 @@
 class Player;
 
 typedef enum ChunkNumber{
+// 2x+1 numero total // Numero de pontos = 4x
 	CHUNK_0,
-	CHUNK_1,// 2x+1 numero total // Numero de pontos = 4x
+	CHUNK_1,
 	CHUNK_2,
 	CHUNK_3,
 	CHUNK_4,
@@ -26,6 +27,7 @@ typedef struct ChunkPos {
 		return x == convert.x && z == convert.z;
 	}
 }ChunkPos;
+
 typedef struct ChunkPosHash {
 	std::size_t operator()(const ChunkPos& pos) const {
 		return std::hash<int>()(pos.x) ^ (std::hash<int>()(pos.z) << 1);
@@ -46,4 +48,5 @@ public:
 	std::vector<ChunkPos> chunkPointsToLoad;
 	std::unordered_map<ChunkPos, Chunk, ChunkPosHash> map;
 };
+
 void DrawBlock(BoundingBox box, Color color);
