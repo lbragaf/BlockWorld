@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include <stdio.h>
 #include "Player/player.hpp"
 #include "Player/camera.hpp"
 #include "World/world.hpp"
@@ -14,7 +15,7 @@ UI ui;
 
 int main(void) {
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
-	InitWindow(WIDTH, HEIGHT, "Kuxisajdn");
+	InitWindow(WIDTH, HEIGHT, "BlockWorld");
 
 	int timerTotalPassed = 0;
 	float verticalSpeed = 0;
@@ -26,39 +27,49 @@ int main(void) {
 	DisableCursor();
 
 	while (!WindowShouldClose()) {
-		//Contador de tempo
-		timerTotalPassed++;
-		
-		DrawText(TextFormat("%d", timerTotalPassed / 60), WIDTH / 1.95, 30, 30, WHITE);
 
-		int xxx;
-		if (player.isInGround()) xxx = 1; else xxx = 0;
-		printf("\nCHAO: %d\n", xxx);
-		//Funcoes de update e auxiliares
-		/*
-		player.actual = world.hashCoord(player.getPosition());
-		world.needLoadChunk(&player, player.actual);*/
-		world.callChunkFunctions(&player);
-		world.checkCollisionWithAir();
+    //Controle da pausa
+    if (IsKeyPressed(KEY_F1) && ui.playing) {
+        ui.paused = !ui.paused;
+    }
 
-		camera.update(player.getPosition());	
-		player.update(&camera);
-		player.gravity(&verticalSpeed, &world);
-		player.rayLineInteract(&world, &camera);
-		
-		BeginDrawing();
-		ClearBackground(SKYBLUE);
+    //Update com playing true
+    if (!ui.paused && ui.playing) {
+        timerTotalPassed++;
 
-		BeginMode3D(camera.getCamera());
+        world.callChunkFunctions(&player);
+        world.checkCollisionWithAir();
+        camera.update(player.getPosition());
+        player.update(&camera);
+        player.gravity(&verticalSpeed, &world);
+        player.rayLineInteract(&world, &camera);
+    }
 
-		world.drawTest(&player);
+    BeginDrawing();
+    ClearBackground(SKYBLUE);
 
-		player.draw();
+    BeginMode3D(camera.getCamera());
 
-		EndMode3D();
-		ui.drawAim();
+    if (!ui.paused && ui.playing) {
+        world.drawTest(&player);
+        player.draw();
+    }
 
-		EndDrawing();
+    EndMode3D();
+
+    //Interface 2D da Pausa
+    if (ui.paused && ui.playing) {
+        ui.drawPaused();
+    }
+    else if (!ui.paused && ui.playing) {
+        ui.drawAim();
+        ui.drawHotBar();
+    }
+
+    DrawText(TextFormat("%d", timerTotalPassed / 60),
+        WIDTH / 1.95, 30, 30, WHITE);
+
+    EndDrawing();
 	}
 	CloseWindow();
 	return 0;

@@ -32,7 +32,7 @@ typedef struct ChunkPosHash {
 	std::size_t operator()(const ChunkPos& pos) const {
 		return std::hash<int>()(pos.x) ^ (std::hash<int>()(pos.z) << 1);
 	}
-};
+}ChunkPosHash;
 
 class World {
 public:

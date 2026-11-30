@@ -1,6 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include "raymath.h"
+#include <stdio.h>
 #include <vector>
 #include "World/world.hpp"
 class PlayerCamera;

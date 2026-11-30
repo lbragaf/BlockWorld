@@ -4,7 +4,7 @@ typedef enum {
 	PLAYING,
 	DIED,
 	PAUSED
-};
+} GameState;
 
 typedef struct PauseButtons {
 	Rectangle continuar;
@@ -18,6 +18,10 @@ public:
 	void drawAim();
 	void drawHotBar();
 	void drawPaused();
+
+	bool playing = true;
+	bool died;
+	bool paused = false;
 private:
 	Texture2D textureHotBar;
 	Vector2 hotBarPos;

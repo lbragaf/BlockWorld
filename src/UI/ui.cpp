@@ -26,6 +26,4 @@ void UI::drawHotBar() {
 
 void UI::drawPaused() {
 	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(GRAY, 0.2f));
-
-
 }
