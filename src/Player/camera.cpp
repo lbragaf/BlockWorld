@@ -20,12 +20,12 @@ PlayerCamera::PlayerCamera(Vector3 target){
 
 	camera.target = target;
 	camera.up = { 0, 1, 0 };
-	camera.fovy = 45.0f;
+	camera.fovy = 60.0f;
 	camera.projection = CAMERA_PERSPECTIVE;
 }
 void PlayerCamera::update(Vector3 target) {
 	Vector2 mouse = GetMouseDelta();
-	target.y += 5;
+	target.y += 25;
 	yaw -= mouse.x * sensitivity;
 	pitch += mouse.y * sensitivity;
 

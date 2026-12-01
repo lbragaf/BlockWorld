@@ -4,8 +4,8 @@
 //Construtor da classe
 Player::Player(Vector3 startPosition) {
 	position = startPosition;
-	hitbox.min = { position.x - 5, position.y, position.z - 5 };
-	hitbox.max = { position.x + 5, position.y+16, position.z + 5 };
+	hitbox.min = { position.x - 6, position.y, position.z - 6 };
+	hitbox.max = { position.x + 6, position.y+30, position.z + 6 };
 
 	hp = 100.0f;
 	speed = 0.9f;
@@ -20,7 +20,7 @@ void Player::draw() {
 	if (cameraDist) {
 		DrawBoundingBox(hitbox, BLACK);
 	}
-	//DrawCube(position, 5, 10, 5, GREEN);
+	
 	Vector3 rotationAxis = { -1.0f, 0.0f, 0.0f };
 }
 
@@ -60,8 +60,9 @@ void Player::update(PlayerCamera *camera) {
 		camera->setDistanceCamera(cameraDist);
 	}
 
-	hitbox.min = { position.x - 2.5f, position.y, position.z - 2.5f };
-	hitbox.max = { position.x + 5, position.y + 10, position.z + 5 };
+
+	hitbox.min = { position.x - 6, position.y, position.z - 6 };
+	hitbox.max = { position.x + 6, position.y+30, position.z + 6 };
 }
 void Player::gravity(float* verticalSpeed, World* world) {
 	if (!inGround) {
@@ -78,6 +79,7 @@ void Player::gravity(float* verticalSpeed, World* world) {
 		return;
 	}
 
+	inGround = false;
 	for (int i = 0; i < temp->second.blocks.size();i++) {
 		if (temp->second.blocks[i].type == AIR) continue;
 		y = i / 256;
@@ -110,7 +112,7 @@ void Player::rayLineInteract(World* world, PlayerCamera* camera) {
 				hitBoxIndex = i;
 			}
 		}
-		if (coll.hit && coll.distance < 40&&hitBoxIndex!=-1/*2 bloco e meio*/) {
+		if (coll.hit && coll.distance < 200 && hitBoxIndex!=-1/*2 bloco e meio*/) {
 			//Tirar bloco
 			if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 				chunk.blocks[hitBoxIndex].type = AIR;
