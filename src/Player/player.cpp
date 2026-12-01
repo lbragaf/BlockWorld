@@ -20,7 +20,7 @@ void Player::draw() {
 	if (cameraDist) {
 		DrawBoundingBox(hitbox, BLACK);
 	}
-	
+
 	Vector3 rotationAxis = { -1.0f, 0.0f, 0.0f };
 }
 
@@ -95,45 +95,46 @@ void Player::gravity(float* verticalSpeed, World* world) {
 void Player::rayLineInteract(World* world, PlayerCamera* camera) {
 	rayLine.direction = camera->getDirection();
 	Camera3D cam = camera->getCamera();
-	rayLine.position = cam.target;
-	if (world->map.find(actual) != world->map.end()) {
-		Chunk& chunk = world->map.at(actual);
-		coll = { 0 };
+	rayLine.position = cam.position;
 
-		hitBoxIndex = -1;
-		
-		for (int i = 0; i < chunk.blocks.size();i++) {
-			if (!chunk.blocks[i].draw||chunk.blocks[i].type == AIR) continue;
+	hitBoxIndex = -1;
+	coll = { 0 };
+	rayDistanceMax = 40;
 
-			RayCollision temp = GetRayCollisionBox(rayLine, chunk.blocks[i].box);
-			
-			if (temp.hit && (!coll.hit || temp.distance < coll.distance)) {
-				coll = temp;
-				hitBoxIndex = i;
-			}
+	for (int i = 0; i < rayDistanceMax; i++) {
+		rayLine.position += rayLine.direction;
+
+		ChunkPos temp = world->hashCoord(rayLine.position);
+
+		if (world->map.find(temp) == world->map.end()) continue;
+
+		Chunk& chunk = world->map.at(temp);
+
+		// Coordenadas locais do bloco
+		int x = (int)floor(rayLine.position.x / 16.0f) - temp.x * 16;
+		int y = (int)floor(rayLine.position.y / 16.0f);
+		int z = (int)floor(rayLine.position.z / 16.0f) - temp.z * 16;
+
+		if (x < 0 || x >= 16 || y < 0 || y >= 16 || z < 0 || z >= 16) continue;
+
+		int index = x + z * 16 + y * 256;
+
+		if (chunk.blocks[index].type == AIR) continue;
+
+		hitBoxIndex = index;
+
+		coll.hit = true;
+		coll.distance = i + 1;
+		coll.point = rayLine.position;
+
+		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+			chunk.blocks[hitBoxIndex].type = AIR;
+			chunk.dirty = true;
 		}
-		if (coll.hit && coll.distance < 200 && hitBoxIndex!=-1/*2 bloco e meio*/) {
-			//Tirar bloco
-			if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-				chunk.blocks[hitBoxIndex].type = AIR;
-				chunk.dirty = true;
-			}
-			//Colocar bloco
-			if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-				//Cima e baixo
-				if (hitBoxIndex += 256 < chunk.blocks.size()) if (coll.normal.x == 0 && coll.normal.y == 1 && coll.normal.z == 0) hitBoxIndex += 256;
-				if (hitBoxIndex -= 256>0) if (coll.normal.x == 0 && coll.normal.y == -1 && coll.normal.z == 1) hitBoxIndex -= 256;
-				//Lados z
-				if (hitBoxIndex += 16 < chunk.blocks.size()) if (coll.normal.x == 0 && coll.normal.y == 0 && coll.normal.z == 1); hitBoxIndex += 16;
-				if (hitBoxIndex -= 16>0) if (coll.normal.x == 0 && coll.normal.y == 0 && coll.normal.z == -1); hitBoxIndex -= 16;
-				//Lados x
-				if (hitBoxIndex += 1 < chunk.blocks.size()) if (coll.normal.x == 1 && coll.normal.y == 0 && coll.normal.z == 0); hitBoxIndex += 1;
-				if(hitBoxIndex -= 1>0) if (coll.normal.x == -1 && coll.normal.y == 0 && coll.normal.z == 0); hitBoxIndex -= 1;
-
-				chunk.blocks[hitBoxIndex].type = STONE;
-				chunk.dirty = true;
-			}
+		else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+			// Colocar bloco posteriormente.
 		}
+
+		break;
 	}
-
 }

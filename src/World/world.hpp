@@ -26,7 +26,11 @@ typedef struct ChunkPos {
 	bool operator==(const ChunkPos& convert) const {
 		return x == convert.x && z == convert.z;
 	}
+	bool operator!=(const ChunkPos& convert) const {
+		return x != convert.x || z != convert.z;
+	}
 }ChunkPos;
+
 
 typedef struct ChunkPosHash {
 	std::size_t operator()(const ChunkPos& pos) const {
@@ -44,9 +48,10 @@ public:
 
 	bool firstLoad = true;
 	ChunkPos hashCoord(Vector3 toHash);
-	ChunkNumber chunkNumber = CHUNK_1;
+	ChunkNumber chunkNumber = CHUNK_2;
 	std::vector<ChunkPos> chunkPointsToLoad;
 	std::unordered_map<ChunkPos, Chunk, ChunkPosHash> map;
 };
 
 void DrawBlock(BoundingBox box, Color color);
+void blockCoordToIndex(Vector3 ret);
