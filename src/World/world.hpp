@@ -38,6 +38,14 @@ typedef struct ChunkPosHash {
 	}
 }ChunkPosHash;
 
+typedef struct BlockModels{
+	Model grass;
+	Model dirt;
+	Model dirtWithGrass;
+	Model stone;
+	Model lava;
+} BlockModels;
+
 class World {
 public:
 	void drawTest(Player* player);
@@ -45,12 +53,15 @@ public:
 	void needLoadChunk(Player* player, ChunkPos temp);
 	void callChunkFunctions(Player* player);
 	void checkCollisionWithAir();
+	void loadModels();
 
 	bool firstLoad = true;
 	ChunkPos hashCoord(Vector3 toHash);
 	ChunkNumber chunkNumber = CHUNK_2;
 	std::vector<ChunkPos> chunkPointsToLoad;
 	std::unordered_map<ChunkPos, Chunk, ChunkPosHash> map;
+private:
+	BlockModels blockModels;
 };
 
 void DrawBlock(BoundingBox box, Color color);

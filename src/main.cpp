@@ -8,7 +8,7 @@
 #define WIDTH 1600
 #define HEIGHT 900
 
-Player player({ 300.0f, 500, 10.0f });
+Player player({ 0,500,0 });
 PlayerCamera camera(player.getPosition());
 World world;
 UI ui;
@@ -17,14 +17,14 @@ int main(void) {
 	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 	InitWindow(WIDTH, HEIGHT, "BlockWorld");
 
-	int timerTotalPassed = 0;
 	float verticalSpeed = 0;
 	int x, z;
 	ChunkPos temp;
 
-
 	SetTargetFPS(60);
 	DisableCursor();
+
+    world.loadModels();
 
 	while (!WindowShouldClose()) {
 
@@ -35,7 +35,6 @@ int main(void) {
 
     //Update com playing true
     if (!ui.paused && ui.playing) {
-        timerTotalPassed++;
 
         world.callChunkFunctions(&player);
         world.checkCollisionWithAir();
@@ -65,9 +64,6 @@ int main(void) {
         ui.drawAim();
         ui.drawHotBar();
     }
-
-    DrawText(TextFormat("%d", timerTotalPassed / 60),
-        WIDTH / 1.95, 30, 30, WHITE);
 
     EndDrawing();
 	}

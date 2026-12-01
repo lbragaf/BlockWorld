@@ -8,6 +8,14 @@ ChunkPos World::hashCoord(Vector3 toHash) {
 	ret.z = (int)std::floor(toHash.z / 256);
 	return ret;
 }
+void World::loadModels(){
+	blockModels.grass = LoadModel("assets/models/grass.gltf");
+	blockModels.dirt = LoadModel("assets/models/dirt.gltf");
+	blockModels.dirtWithGrass = LoadModel("assets/models/dirt_with_grass.gltf");
+	blockModels.stone = LoadModel("assets/models/stone.gltf");
+	blockModels.lava = LoadModel("assets/models/lava.gltf");
+}
+
 void World::generateChunk(ChunkPos chunkPos) {
 	//Verifica se chunkPos já foi carregado e pertence ao vetor dinamico
 	//caso não pertença -> map.end()
@@ -90,16 +98,35 @@ void World::drawTest(Player* player) {
 			if (second.blocks[i].draw) {
 				switch (second.blocks[i].type) {
 				case BEDROCK:
-					DrawBlock(second.blocks[i].box, Fade(BLACK, 0.8f));
-					DrawBoundingBox(second.blocks[i].box, RED);
+					// DrawBlock(second.blocks[i].box, Fade(BLACK, 0.8f));
+					// DrawBoundingBox(second.blocks[i].box, RED);
+
+					DrawModel(blockModels.lava, 
+					(Vector3) {second.blocks[i].box.min.x+8, second.blocks[i].box.min.y + 8, second.blocks[i].box.min.z +8},
+					8.0f,
+					WHITE
+					);
 					break;
 				case STONE:
-					DrawBlock(second.blocks[i].box, Fade(DARKGRAY, 0.8f));
-					DrawBoundingBox(second.blocks[i].box, GREEN);
+					// DrawBlock(second.blocks[i].box, Fade(DARKGRAY, 0.8f));
+					// DrawBoundingBox(second.blocks[i].box, GREEN);
+
+					DrawModel(blockModels.stone, 
+					(Vector3) {second.blocks[i].box.min.x+8, second.blocks[i].box.min.y + 8, second.blocks[i].box.min.z +8},
+					8.0f,
+					WHITE
+					);
 					break;
 				case GRASS:
-					DrawBlock(second.blocks[i].box, Fade(GREEN, 1));
-					DrawBoundingBox(second.blocks[i].box, GRAY);
+					// DrawBlock(second.blocks[i].box, Fade(GREEN, 1));
+					// DrawBoundingBox(second.blocks[i].box, GRAY);
+
+					DrawModel(blockModels.dirtWithGrass, 
+					(Vector3) {second.blocks[i].box.min.x+8, second.blocks[i].box.min.y + 8, second.blocks[i].box.min.z +8},
+					8.0f,
+					WHITE
+					);
+
 					break;
 				case AIR:
 					DrawBoundingBox(second.blocks[i].box, Fade(WHITE, 0.1f));
