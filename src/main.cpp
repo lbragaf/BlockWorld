@@ -23,7 +23,6 @@ int main(void) {
 	DisableCursor();
 
     world.loadModels();
-
 	while (!WindowShouldClose()) {
 
     //Controle da pausa
@@ -53,7 +52,7 @@ int main(void) {
     }
 
     EndMode3D();
-
+    
     //Interface 2D da Pausa
     if (ui.paused && ui.playing) {
         ui.drawPaused();
@@ -61,6 +60,7 @@ int main(void) {
     else if (!ui.paused && ui.playing) {
         ui.drawAim();
         ui.drawHotBar();
+        ui.drawInfos();
     }
 
     EndDrawing();

@@ -8,7 +8,7 @@ Player::Player(Vector3 startPosition) {
 	hitbox.max = { position.x + 6, position.y+30, position.z + 6 };
 
 	hp = 100.0f;
-	speed = 0.9f;
+	speed = 7.9f;
 	damage = 10.0f;
 	lastChunk.x;
 	lastChunk.z;
@@ -99,9 +99,9 @@ void Player::rayLineInteract(World* world, PlayerCamera* camera) {
 
 	hitBoxIndex = -1;
 	coll = { 0 };
-	rayDistanceMax = 40;
+	int rayDistanceMaxL = rayDistanceMax;
 
-	for (int i = 0; i < rayDistanceMax; i++) {
+	for (int i = 0; i < rayDistanceMaxL; i++) {
 		rayLine.position += rayLine.direction;
 
 		ChunkPos temp = world->hashCoord(rayLine.position);
@@ -132,7 +132,7 @@ void Player::rayLineInteract(World* world, PlayerCamera* camera) {
 			chunk.dirty = true;
 		}
 		else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-			// Colocar bloco posteriormente.
+			// ...
 		}
 
 		break;

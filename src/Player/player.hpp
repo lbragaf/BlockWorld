@@ -39,7 +39,7 @@ private:
 	RayCollision coll;
 	int hitBoxIndex;
 
-	int rayDistanceMax = 196;
+	int rayDistanceMax = 64;
 	Ray rayLine;
 	bool inGround;
 	bool active;

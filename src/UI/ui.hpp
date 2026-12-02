@@ -18,6 +18,7 @@ public:
 	void drawAim();
 	void drawHotBar();
 	void drawPaused();
+	void drawInfos();
 
 	bool playing = true;
 	bool died;

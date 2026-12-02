@@ -1,4 +1,5 @@
 #include "ui.hpp"
+
 UI::UI() {
 	hotBarPos.x = (float)GetScreenWidth() * 0.3;
 	hotBarPos.y = (float)GetScreenHeight() * 0.8;	
@@ -26,4 +27,7 @@ void UI::drawHotBar() {
 
 void UI::drawPaused() {
 	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(GRAY, 0.2f));
+}
+void UI::drawInfos(){
+	DrawText(TextFormat("FPS: %.2f", (float)GetFPS()), 10, (float)GetScreenHeight()*0.15, 20, WHITE);
 }

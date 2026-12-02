@@ -43,7 +43,7 @@ void World::generateChunk(ChunkPos chunkPos) {
 		for (int i = 256; i < 768; i++) {
 			chunk.blocks[i].type = STONE;
 		}
-		for (int i = 768; i < 1022; i++) {
+		for (int i = 768; i < 1024; i++) {
 			chunk.blocks[i].type = GRASS;
 		}
 	}
