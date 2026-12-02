@@ -34,7 +34,7 @@ void World::generateChunk(ChunkPos chunkPos) {
 
 		chunk.chunkBox.max.x = chunk.chunkBox.min.x + 256;
 		chunk.chunkBox.max.z = chunk.chunkBox.min.z + 256;
-		chunk.chunkBox.max.y = 256;
+		chunk.chunkBox.max.y = CHUNK_Y_LENGTH*16;
 		
 		//Declarando as primeiras camadas de forma manual (sem noise)
 		for (int i = 0; i < 256; i++) {
@@ -103,7 +103,7 @@ void World::drawTest(Player* player) {
 
 					DrawModel(blockModels.lava, 
 					(Vector3) {second.blocks[i].box.min.x+8, second.blocks[i].box.min.y + 8, second.blocks[i].box.min.z +8},
-					8.0f,
+					10.0f,
 					WHITE
 					);
 					break;
@@ -113,7 +113,7 @@ void World::drawTest(Player* player) {
 
 					DrawModel(blockModels.stone, 
 					(Vector3) {second.blocks[i].box.min.x+8, second.blocks[i].box.min.y + 8, second.blocks[i].box.min.z +8},
-					8.0f,
+					10.0f,
 					WHITE
 					);
 					break;

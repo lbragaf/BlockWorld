@@ -4,8 +4,14 @@
 #include <vector>
 #include <array>
 
+const int CHUNK_X_LENGTH = 16;
+const int CHUNK_Z_LENGTH = 16;
+const int CHUNK_Y_LENGTH = 96;
+const int CHUNK_MAX_BLOCKS = 
+CHUNK_X_LENGTH * CHUNK_Z_LENGTH * CHUNK_Y_LENGTH;
+
 typedef struct Chunk {
-	std::array<Block, 4096> blocks;
+	std::array<Block, CHUNK_MAX_BLOCKS> blocks;
 	BoundingBox chunkBox;
 	Mesh mesh;
 	bool dirty = false;

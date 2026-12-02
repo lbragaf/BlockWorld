@@ -18,8 +18,6 @@ int main(void) {
 	InitWindow(WIDTH, HEIGHT, "BlockWorld");
 
 	float verticalSpeed = 0;
-	int x, z;
-	ChunkPos temp;
 
 	SetTargetFPS(60);
 	DisableCursor();
