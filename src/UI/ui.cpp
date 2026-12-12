@@ -1,9 +1,6 @@
 #include "ui.hpp"
 
-UI::UI() {
-	hotBarPos.x = (float)GetScreenWidth() * 0.3;
-	hotBarPos.y = (float)GetScreenHeight() * 0.8;	
-}
+UI::UI() {}
 void UI::drawAim() {
 	DrawLine(
 		GetScreenWidth() * 0.49f,
@@ -22,7 +19,13 @@ void UI::drawAim() {
 }
 
 void UI::drawHotBar() {
-	DrawTextureEx(textureHotBar, hotBarPos, 0, 1, WHITE);
+	int width = 9 * 54;
+	int x = (GetScreenWidth() - width) / 2;
+	int y = GetScreenHeight() - 75;
+	DrawRectangle(x, y, width, 54, Fade(BLACK, 0.65f));
+	for (int i = 0; i < 9; i++) {
+		DrawRectangleLines(x + i * 54, y, 54, 54, i == 0 ? YELLOW : LIGHTGRAY);
+	}
 }
 
 void UI::drawPaused() {

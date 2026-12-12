@@ -17,7 +17,16 @@ typedef enum ChunkNumber{
 	CHUNK_3,
 	CHUNK_4,
 	CHUNK_5,
-	CHUNK_6
+	CHUNK_6,
+	CHUNK_7,
+	CHUNK_8,
+	CHUNK_9,
+	CHUNK_10,
+	CHUNK_20 = 20,
+	CHUNK_30 = 30,
+	CHUNK_40 = 40,
+	CHUNK_50 = 50,
+	CHUNK_60 = 60,
 } ChunkNumber;
 
 typedef struct ChunkPos {
@@ -53,15 +62,20 @@ public:
 	void needLoadChunk(Player* player, ChunkPos temp);
 	void callChunkFunctions(Player* player);
 	void checkCollisionWithAir();
+	void markChunkChanged(ChunkPos pos, int x, int z);
 	void loadModels();
+	void unloadModels();
 
 	bool firstLoad = true;
 	ChunkPos hashCoord(Vector3 toHash);
-	ChunkNumber chunkNumber = CHUNK_2;
+	ChunkNumber chunkNumber = CHUNK_30;
 	std::vector<ChunkPos> chunkPointsToLoad;
 	std::unordered_map<ChunkPos, Chunk, ChunkPosHash> map;
 private:
 	BlockModels blockModels;
+	Material meshMaterial;
+	FastNoiseLite terrainNoise = FastNoiseLite(1337);
+	FastNoiseLite mountainNoise = FastNoiseLite(23222);
 };
 
 void DrawBlock(BoundingBox box, Color color);

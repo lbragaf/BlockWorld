@@ -23,7 +23,4 @@ public:
 	bool playing = true;
 	bool died;
 	bool paused = false;
-private:
-	Texture2D textureHotBar;
-	Vector2 hotBarPos;
 };

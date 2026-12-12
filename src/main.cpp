@@ -5,6 +5,7 @@
 #include "World/world.hpp"
 #include "UI/ui.hpp"
 #include <vector>
+#include "rlgl.h"
 #define WIDTH 1600
 #define HEIGHT 900
 
@@ -43,7 +44,8 @@ int main(void) {
 
     BeginDrawing();
     ClearBackground(SKYBLUE);
-
+    
+    rlSetClipPlanes(0.05f, 5000.0f);
     BeginMode3D(camera.getCamera());
 
     if (!ui.paused && ui.playing) {
@@ -65,6 +67,7 @@ int main(void) {
 
     EndDrawing();
 	}
+	world.unloadModels();
 	CloseWindow();
 	return 0;
 }
